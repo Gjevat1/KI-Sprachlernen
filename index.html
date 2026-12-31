@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Sprachprofi v009</title>
+  <title>AI Sprachprofi v010</title>
   <style>
     :root {
       --bg: #f6f8fc;
@@ -572,9 +572,7 @@
         <button class="back-btn" type="button" data-open="view-home">← Zurück</button>
         <h2 class="view-title">Grammatik</h2>
       </div>
-      <div class="panel">
-        <div class="note-box">Bereit für v005: Themenauswahl, Satz-Check und kurze Regeln.</div>
-      </div>
+      <div class="panel" id="grammarBox"></div>
     </section>
 
     <section id="view-write" class="hidden">
@@ -863,11 +861,28 @@
       add(box, "Nächste Karte ▸", () => { card = (card + 1) % list.length; flipped = false; renderModule("vocab"); });
     }
 
+    const GRAMMAR = {"de": [["„Ich“ + sein = bin", "Ich ___ müde.", "bin", "bist", "ist"], ["Haus ist sächlich: das", "___ Haus ist klein.", "Das", "Der", "Die"], ["Bei „du“ endet das Verb meist auf -st", "Du ___ Deutsch.", "lernst", "lernt", "lerne"]], "en": [["Bei he/she/it bekommt das Verb ein -s", "She ___ in Bern.", "lives", "live", "living"], ["I + am", "I ___ tired.", "am", "is", "are"], ["Vor Vokal steht „an“", "This is ___ apple.", "an", "a", "the two"]], "fr": [["Je + être = suis", "Je ___ fatigué.", "suis", "es", "est"], ["maison ist weiblich: une", "C’est ___ maison.", "une", "un", "des"], ["Bei „tu“ endet -er-Verb auf -es", "Tu ___ français.", "parles", "parle", "parlez"]], "it": [["Io + essere = sono", "Io ___ stanco.", "sono", "sei", "è"], ["casa ist weiblich: la", "___ casa è piccola.", "La", "Il", "Lo"], ["Bei „tu“ endet das Verb auf -i", "Tu ___ italiano.", "parli", "parla", "parlo"]], "es": [["Yo + estar = estoy", "Yo ___ cansado.", "estoy", "estás", "está"], ["casa ist weiblich: la", "___ casa es pequeña.", "La", "El", "Los"], ["Bei „tú“ endet -ar-Verb auf -as", "Tú ___ español.", "hablas", "habla", "hablo"]], "sq": [["Unë + jam", "Unë ___ i lodhur.", "jam", "je", "është"], ["Ti + je", "Ti ___ nga Zvicra.", "je", "jam", "janë"], ["Unë + kam (haben)", "Unë ___ një shtëpi.", "kam", "ke", "ka"]], "zh": [["„是“ (shì) verbindet Nomen", "我___学生。", "是", "很", "的"], ["Ja/Nein-Frage mit 吗 (ma)", "你好___？", "吗", "很", "不"], ["Verneinung mit 不 (bù)", "我___喝咖啡。", "不", "吗", "的"]]};
+    let ex = 0, order = null, picked = null;
+
+    function renderGrammar() {
+      const box = "grammarBox", list = GRAMMAR[settings.targetLang];
+      const [rule, sentence, ...answers] = list[ex % list.length];
+      if (!order) order = answers.slice().sort(() => Math.random() - 0.5);
+      add(box, "Übung " + (ex % list.length + 1) + " von " + list.length + " · 💡 " + rule);
+      add(box, sentence);
+      order.forEach((a) => {
+        const mark = picked === a ? (a === answers[0] ? "  ✅" : "  ❌") : "";
+        add(box, a + mark, () => { picked = a; renderModule("grammar"); });
+      });
+      add(box, "Weiter ▸", () => { ex++; order = picked = null; renderModule("grammar"); });
+    }
+
     function renderModule(v) {
       const box = v + "Box", c = settings.targetLang;
       if (!$(box)) return;
       $(box).textContent = "";
       if (!WORDS[c]) return add(box, "Für " + getLang(c).name + " gibt es noch keine Beispiele.");
+      if (v === "grammar") renderGrammar();
       if (v === "read") add(box, TEXTS[c].join(" "));
       if (v === "listen") {
         TEXTS[c].forEach((t) => add(box, "🔊 " + t, () => speak(t)));
@@ -939,6 +954,7 @@
 
     function chooseLanguage(code) {
       settings[pickerTargetKey] = code;
+      ex = 0; order = picked = null;
       $("pickerModal").classList.add("hidden");
       showView("view-home");
       saveSettings();
@@ -974,7 +990,7 @@
       setTimeout(() => { $("saveStatus").textContent = ""; }, 2000);
     });
 
-    const APP_VERSION = "V009";
+    const APP_VERSION = "V010";
     document.querySelectorAll(".app-version").forEach((el) => { el.textContent = "Version " + APP_VERSION; });
     syncUI();
   </script>
