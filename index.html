@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Sprachprofi v007</title>
+  <title>AI Sprachprofi v008</title>
   <style>
     :root {
       --bg: #f6f8fc;
@@ -483,6 +483,9 @@
       max-width: 680px;
       margin: 0 auto;
     }
+    nav { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .item { display: block; width: 100%; margin-bottom: 10px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: #fff; color: var(--ink); font-size: 1.05rem; text-align: left; }
+    main { padding-bottom: 150px; }
   </style>
 </head>
 <body>
@@ -542,6 +545,23 @@
           </div>
           <div class="bar"><span></span></div>
         </button>
+
+        <button class="hub-card c-orange" type="button" data-open="view-read">
+          <div class="icon-box">📖</div>
+          <div><div class="card-title">Lektüre</div><div class="card-sub">Kurzer Text zum Lesen</div></div>
+        </button>
+        <button class="hub-card c-violet" type="button" data-open="view-listen">
+          <div class="icon-box">🎧</div>
+          <div><div class="card-title">Hören</div><div class="card-sub">Sätze vorlesen lassen</div></div>
+        </button>
+        <button class="hub-card c-blue" type="button" data-open="view-vocab">
+          <div class="icon-box">🃏</div>
+          <div><div class="card-title">Wortschatz</div><div class="card-sub">Karteikarten</div></div>
+        </button>
+        <button class="hub-card c-green" type="button" data-open="view-game">
+          <div class="icon-box">🎮</div>
+          <div><div class="card-title">Spiele</div><div class="card-sub">Welches Wort passt?</div></div>
+        </button>
       </div>
     </section>
 
@@ -584,6 +604,38 @@
       <div class="panel">
         <div class="note-box">Bereit für v005: Von/Nach mit ⇄-Tausch, Vorlesen und Pinyin.</div>
       </div>
+    </section>
+
+    <section id="view-read" class="hidden">
+      <div class="view-head">
+        <button class="back-btn" type="button" data-open="view-home">← Zurück</button>
+        <h2 class="view-title">Lektüre</h2>
+      </div>
+      <div class="panel" id="readBox"></div>
+    </section>
+
+    <section id="view-listen" class="hidden">
+      <div class="view-head">
+        <button class="back-btn" type="button" data-open="view-home">← Zurück</button>
+        <h2 class="view-title">Hören</h2>
+      </div>
+      <div class="panel" id="listenBox"></div>
+    </section>
+
+    <section id="view-vocab" class="hidden">
+      <div class="view-head">
+        <button class="back-btn" type="button" data-open="view-home">← Zurück</button>
+        <h2 class="view-title">Wortschatz</h2>
+      </div>
+      <div class="panel" id="vocabBox"></div>
+    </section>
+
+    <section id="view-game" class="hidden">
+      <div class="view-head">
+        <button class="back-btn" type="button" data-open="view-home">← Zurück</button>
+        <h2 class="view-title">Spiele</h2>
+      </div>
+      <div class="panel" id="gameBox"></div>
     </section>
 
     <!-- EINSTELLUNGEN -->
@@ -652,6 +704,7 @@
   <button class="fab" id="fabQuick" type="button" title="Schnell zum Übersetzer">⇄</button>
 
   <nav>
+    <button id="navVocab" type="button">🃏 Wortschatz</button>
     <button id="navHome" class="active" type="button">🏠 Startseite</button>
     <button id="navSettings" type="button">⚙️ Einstellungen</button>
   </nav>
@@ -770,12 +823,60 @@
       $("showPinyin").checked = settings.showPinyin;
     }
 
+
+    const WORDS = {"de": "Hallo|Danke|Wasser|Brot|Haus|Freund", "en": "Hello|Thank you|Water|Bread|House|Friend", "fr": "Bonjour|Merci|Eau|Pain|Maison|Ami", "it": "Ciao|Grazie|Acqua|Pane|Casa|Amico", "es": "Hola|Gracias|Agua|Pan|Casa|Amigo", "sq": "Përshëndetje|Faleminderit|Ujë|Bukë|Shtëpi|Mik", "zh": "你好|谢谢|水|面包|房子|朋友"};
+    const TEXTS = {"de": ["Hallo!", "Ich heiße Anna.", "Ich wohne in einem kleinen Haus.", "Ich mag Brot und Wasser."], "en": ["Hello!", "My name is Anna.", "I live in a small house.", "I like bread and water."], "fr": ["Bonjour !", "Je m’appelle Anna.", "J’habite dans une petite maison.", "J’aime le pain et l’eau."], "it": ["Ciao!", "Mi chiamo Anna.", "Abito in una piccola casa.", "Mi piacciono il pane e l’acqua."], "es": ["¡Hola!", "Me llamo Anna.", "Vivo en una casa pequeña.", "Me gustan el pan y el agua."], "sq": ["Përshëndetje!", "Unë quhem Anna.", "Jetoj në një shtëpi të vogël.", "Më pëlqen buka dhe uji."], "zh": ["你好！", "我叫安娜。", "我住在一个小房子里。", "我喜欢面包和水。"]};
+    const PINYIN = ["nǐ hǎo","xièxie","shuǐ","miànbāo","fángzi","péngyou"];
+    const MEAN = WORDS.de.split("|");
+    let card = 0, flipped = false, quiz = 0;
+
+    function add(box, text, onClick) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "item"; b.textContent = text;
+      if (onClick) b.addEventListener("click", () => onClick(b));
+      $(box).appendChild(b);
+    }
+    function speak(text) {
+      if (!window.speechSynthesis) return alert("Vorlesen geht in diesem Browser nicht.");
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = settings.targetLang === "zh" ? "zh-CN" : settings.targetLang;
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
+    }
+    function word(i) {
+      const c = settings.targetLang, w = WORDS[c].split("|")[i];
+      return c === "zh" && settings.showPinyin ? w + " (" + PINYIN[i] + ")" : w;
+    }
+    function renderModule(v) {
+      const box = v + "Box", c = settings.targetLang;
+      if (!$(box)) return;
+      $(box).textContent = "";
+      if (!WORDS[c]) return add(box, "Für " + getLang(c).name + " gibt es noch keine Beispiele.");
+      if (v === "read") add(box, TEXTS[c].join(" "));
+      if (v === "listen") {
+        TEXTS[c].forEach((t) => add(box, "🔊 " + t, () => speak(t)));
+        add(box, "Kein Ton? Dann fehlt auf dem Handy die Stimme für diese Sprache.");
+      }
+      if (v === "vocab") {
+        add(box, flipped ? MEAN[card] : word(card), () => { flipped = !flipped; renderModule(v); });
+        add(box, "Nächste Karte ▸", () => { card = (card + 1) % MEAN.length; flipped = false; renderModule(v); });
+      }
+      if (v === "game") {
+        add(box, "Was heißt „" + MEAN[quiz] + "“?");
+        [quiz, (quiz + 2) % 6, (quiz + 3) % 6].sort(() => Math.random() - 0.5).forEach((i) =>
+          add(box, word(i), (b) => { b.textContent = word(i) + (i === quiz ? "  ✅" : "  ❌"); }));
+        add(box, "Weiter ▸", () => { quiz = (quiz + 1) % 6; renderModule(v); });
+      }
+    }
+
     function showView(viewId) {
+      renderModule(viewId.slice(5));
       document.querySelectorAll("main > section").forEach((sec) => {
         sec.classList.toggle("hidden", sec.id !== viewId);
       });
       const isSettings = viewId === "view-settings";
-      $("navHome").classList.toggle("active", !isSettings);
+      const isVocab = viewId === "view-vocab";
+      $("navVocab").classList.toggle("active", isVocab);
+      $("navHome").classList.toggle("active", !isSettings && !isVocab);
       $("navSettings").classList.toggle("active", isSettings);
       $("fabQuick").classList.toggle("hidden", viewId === "view-translate" || isSettings);
       window.scrollTo({ top: 0, behavior: "instant" });
@@ -833,6 +934,7 @@
     document.querySelectorAll("[data-open]").forEach((btn) => {
       btn.addEventListener("click", () => showView(btn.dataset.open));
     });
+    $("navVocab").addEventListener("click", () => showView("view-vocab"));
     $("navHome").addEventListener("click", () => showView("view-home"));
     $("navSettings").addEventListener("click", () => showView("view-settings"));
     $("fabQuick").addEventListener("click", () => showView("view-translate"));
