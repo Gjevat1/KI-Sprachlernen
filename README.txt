@@ -1,9 +1,6 @@
-AI Sprachprofi v004
+AI Sprachprofi v006
 ===================
 
-Neu in v004:
-- Moderne Sprachauswahl als Vollbild-Modal (Liste + Kacheln umschaltbar)
-- Suchfeld zum schnellen Filtern der 20 Sprachen (inkl. Chinesisch)
-- Runde SVG-Flaggen (funktionieren zuverlaessig auf Handy & PC)
-- Flaggen-Button oben rechts in der Kopfzeile sowie in den Einstellungen
-- Unten fester "Waehlen"-Button zum Uebernehmen
+Fixes in v006:
+- Nach "Waehlen" (und "X") im Sprachauswahl-Modal schliesst das Modal und zeigt sicher das Hauptmenu (Startseite).
+- Albanische Flagge mit kraeftigerer Doppeladler-Silhouette als SVG.

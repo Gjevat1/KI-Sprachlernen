@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Sprachprofi v004</title>
+  <title>AI Sprachprofi v006</title>
   <style>
     :root {
       --bg: #f6f8fc;
@@ -359,6 +359,28 @@
       gap: 8px;
       margin-bottom: 14px;
     }
+    .picker-section-label {
+      margin: 16px 2px 9px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .lang-grid-wide {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .lang-grid-wide .lang-tile {
+      padding: 13px 8px;
+      border-radius: 16px;
+      gap: 8px;
+    }
+    .lang-grid-wide .lang-tile .flag-circle {
+      width: 44px;
+      height: 44px;
+    }
     .search-input {
       flex: 1;
       border: 1px solid var(--line);
@@ -647,12 +669,20 @@
       <div class="picker-toolbar">
         <input class="search-input" id="langSearch" type="search" placeholder="Sprache suchen..." />
         <div class="mode-switch">
-          <button class="mode-btn active" id="modeList" type="button">Liste</button>
+          <button class="mode-btn active" id="modeCombo" type="button">Kombi</button>
+          <button class="mode-btn" id="modeList" type="button">Liste</button>
           <button class="mode-btn" id="modeGrid" type="button">Kacheln</button>
         </div>
       </div>
 
-      <div class="lang-list" id="langList"></div>
+      <div id="pickerComboWrap">
+        <div class="picker-section-label">Häufige Sprachen</div>
+        <div class="lang-list" id="langListTop"></div>
+        <div class="picker-section-label">Weitere Sprachen (4er-Reihen)</div>
+        <div class="lang-grid-wide" id="langGridBottom"></div>
+      </div>
+
+      <div class="lang-list hidden" id="langList"></div>
       <div class="lang-grid hidden" id="langGrid"></div>
     </div>
     <div class="picker-footer">
@@ -663,13 +693,13 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "ai_sprachprofi_v004_settings";
+    const STORAGE_KEY = "ai_sprachprofi_v006_settings";
 
     // Saubere SVG-Flaggen (funktionieren überall ohne Emoji-Probleme)
     const FLAGS = {
       de: `<svg viewBox="0 0 24 24"><rect y="0" width="24" height="8" fill="#111827"/><rect y="8" width="24" height="8" fill="#dc2626"/><rect y="16" width="24" height="8" fill="#facc15"/></svg>`,
       en: `<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#1e3a8a"/><path d="M0 0 L24 24 M24 0 L0 24" stroke="#fff" stroke-width="4"/><path d="M0 0 L24 24 M24 0 L0 24" stroke="#dc2626" stroke-width="2"/><path d="M12 0 V24 M0 12 H24" stroke="#fff" stroke-width="6"/><path d="M12 0 V24 M0 12 H24" stroke="#dc2626" stroke-width="3.5"/></svg>`,
-      sq: `<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#dc2626"/><path d="M12 6 L16 14 L12 18 L8 14 Z" fill="#111827"/></svg>`,
+      sq: `<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#e41e20"/><g fill="#111827"><path d="M12 6.2 L10.3 5.2 L8.7 5.7 L9.8 6.9 L8.4 7.6 L10.6 8.3 L10.2 10.1 L4.3 8.1 L5.6 10.7 L3.2 11.5 L6.4 12.7 L5.2 14.3 L9.9 14.3 L8.1 17.9 L10.8 17.1 L12 19.4 L13.2 17.1 L15.9 17.9 L14.1 14.3 L18.8 14.3 L17.6 12.7 L20.8 11.5 L18.4 10.7 L19.7 8.1 L13.8 10.1 L13.4 8.3 L15.6 7.6 L14.2 6.9 L15.3 5.7 L13.7 5.2 Z"/></g></svg>`,
       it: `<svg viewBox="0 0 24 24"><rect x="0" width="8" height="24" fill="#16a34a"/><rect x="8" width="8" height="24" fill="#fff"/><rect x="16" width="8" height="24" fill="#dc2626"/></svg>`,
       fr: `<svg viewBox="0 0 24 24"><rect x="0" width="8" height="24" fill="#1d4ed8"/><rect x="8" width="8" height="24" fill="#fff"/><rect x="16" width="8" height="24" fill="#dc2626"/></svg>`,
       es: `<svg viewBox="0 0 24 24"><rect y="0" width="24" height="6" fill="#dc2626"/><rect y="6" width="24" height="12" fill="#facc15"/><rect y="18" width="24" height="6" fill="#dc2626"/></svg>`,
@@ -718,7 +748,7 @@
       level: "B1",
       tone: "Locker",
       showPinyin: true,
-      pickerMode: "list"
+      pickerMode: "combo"
     };
 
     const $ = (id) => document.getElementById(id);
@@ -783,8 +813,10 @@
 
     function setPickerMode(mode) {
       settings.pickerMode = mode;
+      $("modeCombo").classList.toggle("active", mode === "combo");
       $("modeList").classList.toggle("active", mode === "list");
       $("modeGrid").classList.toggle("active", mode === "grid");
+      $("pickerComboWrap").classList.toggle("hidden", mode !== "combo");
       $("langList").classList.toggle("hidden", mode !== "list");
       $("langGrid").classList.toggle("hidden", mode !== "grid");
     }
@@ -797,7 +829,7 @@
         l.code.toLowerCase().includes(q)
       );
 
-      $("langList").innerHTML = filtered.map((l) => {
+      const rowHtml = (l) => {
         const sel = l.code === tempSelectedCode ? "selected" : "";
         return `
           <button class="lang-row ${sel}" type="button" data-code="${l.code}">
@@ -811,9 +843,9 @@
             <span class="radio-dot">${sel ? "✓" : ""}</span>
           </button>
         `;
-      }).join("");
+      };
 
-      $("langGrid").innerHTML = filtered.map((l) => {
+      const tileHtml = (l) => {
         const sel = l.code === tempSelectedCode ? "selected" : "";
         return `
           <button class="lang-tile ${sel}" type="button" data-code="${l.code}">
@@ -821,9 +853,17 @@
             <span>${l.name.split("/")[0]}</span>
           </button>
         `;
-      }).join("");
+      };
 
-      document.querySelectorAll("#langList .lang-row, #langGrid .lang-tile").forEach((el) => {
+      const topList = filtered.slice(0, 6);
+      const bottomGrid = filtered.slice(6);
+
+      $("langListTop").innerHTML = topList.map(rowHtml).join("");
+      $("langGridBottom").innerHTML = bottomGrid.map(tileHtml).join("");
+      $("langList").innerHTML = filtered.map(rowHtml).join("");
+      $("langGrid").innerHTML = filtered.map(tileHtml).join("");
+
+      document.querySelectorAll("#pickerComboWrap .lang-row, #pickerComboWrap .lang-tile, #langList .lang-row, #langGrid .lang-tile").forEach((el) => {
         el.addEventListener("click", () => {
           tempSelectedCode = el.dataset.code;
           renderPicker();
@@ -842,9 +882,13 @@
     $("headerLangBtn").addEventListener("click", () => openPicker("targetLang"));
     $("openTargetPicker").addEventListener("click", () => openPicker("targetLang"));
     $("openUiPicker").addEventListener("click", () => openPicker("uiLang"));
-    $("closePicker").addEventListener("click", () => $("pickerModal").classList.add("hidden"));
+    $("closePicker").addEventListener("click", () => {
+      $("pickerModal").classList.add("hidden");
+      showView("view-home");
+    });
 
     $("langSearch").addEventListener("input", renderPicker);
+    $("modeCombo").addEventListener("click", () => { setPickerMode("combo"); renderPicker(); });
     $("modeList").addEventListener("click", () => { setPickerMode("list"); renderPicker(); });
     $("modeGrid").addEventListener("click", () => { setPickerMode("grid"); renderPicker(); });
 
@@ -852,6 +896,7 @@
       settings[pickerTargetKey] = tempSelectedCode;
       saveSettings();
       $("pickerModal").classList.add("hidden");
+      showView("view-home");
     });
 
     $("btnSave").addEventListener("click", () => {
