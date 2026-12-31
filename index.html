@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>WortSchliff v001</title>
+  <meta name="theme-color" content="#1d4ed8" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="logo.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>WortSchliff</h1>
+    <span class="badge" id="headerMeta">DE · B1 · Locker</span>
+    <button id="installBtn" type="button" title="App installieren" hidden>📲</button>
+  </header>
+  <main>
+    <section id="tab-start">
+      <div class="card">
+        <div class="grid-1x2">
+          <div>
+            <label for="quickMode">Modus</label>
+            <select id="quickMode">
+              <option value="free">Freies Schreiben</option>
+              <option value="task">Alltags-Aufgabe</option>
+            </select>
+          </div>
+          <div>
+            <label for="quickLevel">Niveau</label>
+            <select id="quickLevel">
+              <option value="A1">A1</option><option value="A2">A2</option>
+              <option value="B1" selected>B1</option><option value="B2">B2</option><option value="C1">C1</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div id="taskBox" class="task-box hidden"></div>
+        <label for="userText">Dein Text (oder Diktat)</label>
+        <textarea id="userText" placeholder="Schreibe einen Satz oder eine kurze Nachricht..."></textarea>
+        <div class="row">
+          <button class="btn-primary" id="btnCheck">Prompt bauen &amp; kopieren</button>
+          <button class="btn-ghost btn-small" id="btnMic" type="button">Mikro</button>
+          <button class="btn-ghost btn-small" id="btnNewTask" type="button">Neue Aufgabe</button>
+        </div>
+        <div class="status" id="statusMsg"></div>
+      </div>
+      <div class="card hidden" id="resultCard">
+        <div class="result-block">
+          <h3>Generierter KI-Prompt (für ChatGPT / Claude)</h3>
+          <textarea id="promptOutput" readonly style="min-height:140px"></textarea>
+          <div class="row">
+            <button class="btn-ghost btn-small" id="btnSpeak" type="button">Vorlesen</button>
+            <button class="btn-ghost btn-small" id="btnPasteDemo" type="button">Demo-Antwort einfügen</button>
+          </div>
+        </div>
+        <div class="result-block">
+          <h3>Korrektur &amp; Feedback</h3>
+          <div id="feedbackText">Noch nicht eingefügt.</div>
+        </div>
+      </div>
+    </section>
+    <section id="tab-settings" class="hidden">
+      <div class="card">
+        <div class="setting-group">
+          <label for="setLang">Zielsprache</label>
+          <select id="setLang">
+            <option value="Deutsch">Deutsch</option><option value="Englisch">Englisch</option>
+            <option value="Albanisch">Albanisch</option><option value="Italienisch">Italienisch</option>
+          </select>
+        </div>
+        <div class="grid-1x2 setting-group">
+          <div>
+            <label for="setTone">Tonfall</label>
+            <select id="setTone">
+              <option value="Locker">Locker (Du)</option><option value="Freundlich">Freundlich</option>
+              <option value="Hoeflich">Höflich (Sie)</option><option value="Beruflich">Beruflich</option>
+            </select>
+          </div>
+          <div>
+            <label for="setStyle">Korrektur-Stil</label>
+            <select id="setStyle">
+              <option value="errors">Nur Fehler verbessern</option>
+              <option value="natural">Stil verbessern</option>
+              <option value="rewrite">Komplett neu formulieren</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-1x2 setting-group">
+          <div>
+            <label for="setExplain">Erklärungs-Sprache</label>
+            <select id="setExplain">
+              <option value="Muttersprache">Muttersprache</option>
+              <option value="Zielsprache">Zielsprache</option>
+            </select>
+          </div>
+          <div>
+            <label for="setLength">Ausgabe-Länge</label>
+            <select id="setLength">
+              <option value="short">Kurz &amp; direkt</option>
+              <option value="detailed">Ausführlich</option>
+            </select>
+          </div>
+        </div>
+        <div class="setting-group">
+          <label for="setApiKey">Optionaler API-Key (nur lokal im Browser)</label>
+          <input id="setApiKey" type="password" placeholder="Für spätere v002 Direktprüfung" />
+        </div>
+        <div class="row">
+          <button class="btn-primary" id="btnSaveSettings">Einstellungen speichern</button>
+          <button class="btn-ghost" id="btnResetSettings" type="button">Reset</button>
+        </div>
+        <div class="status" id="settingsMsg"></div>
+      </div>
+    </section>
+  </main>
+  <nav>
+    <button id="navStart" class="active" type="button">Start</button>
+    <button id="navSettings" type="button">Einstellungen</button>
+  </nav>
+  <script src="app.js"></script>
+</body>
+</html>
