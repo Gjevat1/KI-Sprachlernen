@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Sprachprofi v008</title>
+  <title>AI Sprachprofi v009</title>
   <style>
     :root {
       --bg: #f6f8fc;
@@ -505,6 +505,7 @@
     <!-- STARTSEITE -->
     <section id="view-home">
       <div class="hero">
+        <p class="app-version"></p>
         <h1>Starte deine Übung!</h1>
         <p>Wähle einen Bereich – schlicht, klar und in deinem Tempo.</p>
       </div>
@@ -697,6 +698,7 @@
 
         <button class="btn-primary" id="btnSave" type="button">Einstellungen speichern</button>
         <div class="status" id="saveStatus"></div>
+        <p class="app-version"></p>
       </div>
     </section>
   </main>
@@ -846,6 +848,21 @@
       const c = settings.targetLang, w = WORDS[c].split("|")[i];
       return c === "zh" && settings.showPinyin ? w + " (" + PINYIN[i] + ")" : w;
     }
+    const CATS = {"🎨 Farben": {"de": "Rot|Blau|Grün|Gelb", "en": "Red|Blue|Green|Yellow", "fr": "Rouge|Bleu|Vert|Jaune", "it": "Rosso|Blu|Verde|Giallo", "es": "Rojo|Azul|Verde|Amarillo", "sq": "E kuqe|Blu|E gjelbër|E verdhë", "zh": "红色|蓝色|绿色|黄色"}, "🔢 Zahlen": {"de": "Eins|Zwei|Drei|Vier", "en": "One|Two|Three|Four", "fr": "Un|Deux|Trois|Quatre", "it": "Uno|Due|Tre|Quattro", "es": "Uno|Dos|Tres|Cuatro", "sq": "Një|Dy|Tre|Katër", "zh": "一|二|三|四"}, "🦁 Tiere": {"de": "Hund|Katze|Pferd|Vogel", "en": "Dog|Cat|Horse|Bird", "fr": "Chien|Chat|Cheval|Oiseau", "it": "Cane|Gatto|Cavallo|Uccello", "es": "Perro|Gato|Caballo|Pájaro", "sq": "Qen|Mace|Kalë|Zog", "zh": "狗|猫|马|鸟"}, "👁️ Körperteile": {"de": "Kopf|Auge|Ohr|Hand", "en": "Head|Eye|Ear|Hand", "fr": "Tête|Œil|Oreille|Main", "it": "Testa|Occhio|Orecchio|Mano", "es": "Cabeza|Ojo|Oreja|Mano", "sq": "Koka|Syri|Veshi|Dora", "zh": "头|眼睛|耳朵|手"}};
+    const CAT_PINYIN = {"🎨 Farben": "hóngsè|lánsè|lǜsè|huángsè", "🔢 Zahlen": "yī|èr|sān|sì", "🦁 Tiere": "gǒu|māo|mǎ|niǎo", "👁️ Körperteile": "tóu|yǎnjing|ěrduo|shǒu"};
+    let cat = null;
+
+    function renderVocab() {
+      const box = "vocabBox", c = settings.targetLang;
+      if (!cat) return Object.keys(CATS).forEach((k) => add(box, k, () => { cat = k; card = 0; flipped = false; renderModule("vocab"); }));
+      const list = CATS[cat][c].split("|");
+      let front = list[card];
+      if (c === "zh" && settings.showPinyin) front += " (" + CAT_PINYIN[cat].split("|")[card] + ")";
+      add(box, "◂ Alle Kategorien", () => { cat = null; renderModule("vocab"); });
+      add(box, flipped ? CATS[cat].de.split("|")[card] : front, () => { flipped = !flipped; renderModule("vocab"); });
+      add(box, "Nächste Karte ▸", () => { card = (card + 1) % list.length; flipped = false; renderModule("vocab"); });
+    }
+
     function renderModule(v) {
       const box = v + "Box", c = settings.targetLang;
       if (!$(box)) return;
@@ -856,10 +873,7 @@
         TEXTS[c].forEach((t) => add(box, "🔊 " + t, () => speak(t)));
         add(box, "Kein Ton? Dann fehlt auf dem Handy die Stimme für diese Sprache.");
       }
-      if (v === "vocab") {
-        add(box, flipped ? MEAN[card] : word(card), () => { flipped = !flipped; renderModule(v); });
-        add(box, "Nächste Karte ▸", () => { card = (card + 1) % MEAN.length; flipped = false; renderModule(v); });
-      }
+      if (v === "vocab") renderVocab();
       if (v === "game") {
         add(box, "Was heißt „" + MEAN[quiz] + "“?");
         [quiz, (quiz + 2) % 6, (quiz + 3) % 6].sort(() => Math.random() - 0.5).forEach((i) =>
@@ -960,6 +974,8 @@
       setTimeout(() => { $("saveStatus").textContent = ""; }, 2000);
     });
 
+    const APP_VERSION = "V009";
+    document.querySelectorAll(".app-version").forEach((el) => { el.textContent = "Version " + APP_VERSION; });
     syncUI();
   </script>
 </body>
