@@ -1,13 +1,9 @@
-AI Sprachprofi v003
+AI Sprachprofi v004
 ===================
 
-Grundgeruest im modernen Karten-Stil:
-- Kopfzeile mit Niveau-Badge und schnellem Sprachwechsel (20 Sprachen inkl. Chinesisch)
-- Startseite mit 4 grossen Karten:
-  1. Grammatik
-  2. Saetze schreiben
-  3. KI-Hilfe
-  4. Uebersetzer
-- Schwebender Schnell-Button (unten rechts) direkt zum Uebersetzer
-- Feste Navigation unten: Startseite & Einstellungen
-- Alle Einstellungen werden lokal im Browser (localStorage) gespeichert.
+Neu in v004:
+- Moderne Sprachauswahl als Vollbild-Modal (Liste + Kacheln umschaltbar)
+- Suchfeld zum schnellen Filtern der 20 Sprachen (inkl. Chinesisch)
+- Runde SVG-Flaggen (funktionieren zuverlaessig auf Handy & PC)
+- Flaggen-Button oben rechts in der Kopfzeile sowie in den Einstellungen
+- Unten fester "Waehlen"-Button zum Uebernehmen

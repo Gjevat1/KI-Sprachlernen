@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Sprachprofi v003</title>
+  <title>AI Sprachprofi v004</title>
   <style>
     :root {
       --bg: #f6f8fc;
@@ -56,10 +56,7 @@
       letter-spacing: -0.02em;
       color: var(--ink);
     }
-
-    .brand span {
-      color: var(--primary);
-    }
+    .brand span { color: var(--primary); }
 
     .header-actions {
       display: flex;
@@ -77,16 +74,35 @@
       border: 1px solid #d2e2ff;
     }
 
-    .lang-switch {
+    .lang-chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       border: 1px solid var(--line);
       background: #fff;
       color: var(--ink);
       border-radius: 999px;
-      padding: 5px 10px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      max-width: 118px;
+      padding: 4px 10px 4px 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
       cursor: pointer;
+    }
+
+    .flag-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1px solid rgba(19, 32, 51, 0.14);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: #eef2f7;
+    }
+    .flag-circle svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
     main {
@@ -95,24 +111,16 @@
       padding: 14px 14px 24px;
     }
 
-    .hero {
-      margin: 4px 2px 16px;
-    }
-
+    .hero { margin: 4px 2px 16px; }
     .hero h1 {
       margin: 0 0 4px;
       font-size: 1.45rem;
       font-weight: 800;
       letter-spacing: -0.02em;
     }
+    .hero p { margin: 0; font-size: 0.9rem; color: var(--muted); }
 
-    .hero p {
-      margin: 0;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    /* Große 2x2 Karten wie im Vorbild-Screenshot */
+    /* 2x2 Karten */
     .hub-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -133,10 +141,7 @@
       gap: 10px;
       transition: transform 0.08s ease;
     }
-
-    .hub-card:active {
-      transform: scale(0.98);
-    }
+    .hub-card:active { transform: scale(0.98); }
 
     .icon-box {
       width: 44px;
@@ -146,20 +151,13 @@
       place-items: center;
       font-size: 1.3rem;
     }
-
-    .card-title {
-      font-size: 1rem;
-      font-weight: 750;
-      color: var(--ink);
-    }
-
+    .card-title { font-size: 1rem; font-weight: 750; color: var(--ink); }
     .card-sub {
       font-size: 0.8rem;
       color: var(--muted);
       line-height: 1.3;
       min-height: 2.6em;
     }
-
     .ai-tag {
       display: inline-flex;
       align-items: center;
@@ -167,40 +165,23 @@
       width: fit-content;
       font-size: 0.68rem;
       font-weight: 700;
-      letter-spacing: 0.02em;
       color: var(--primary);
       background: var(--primary-soft);
       padding: 3px 8px;
       border-radius: 999px;
       text-transform: uppercase;
     }
-
-    .bar {
-      height: 5px;
-      border-radius: 999px;
-      background: #edf1f7;
-      overflow: hidden;
-    }
-
-    .bar > span {
-      display: block;
-      height: 100%;
-      border-radius: 999px;
-    }
+    .bar { height: 5px; border-radius: 999px; background: #edf1f7; overflow: hidden; }
+    .bar > span { display: block; height: 100%; border-radius: 999px; }
 
     .c-orange .icon-box { background: var(--orange-soft); color: var(--orange); }
     .c-orange .bar > span { width: 35%; background: var(--orange); }
-
     .c-green .icon-box { background: var(--green-soft); color: var(--green); }
     .c-green .bar > span { width: 20%; background: var(--green); }
-
     .c-violet .icon-box { background: var(--violet-soft); color: var(--violet); }
-    .c-violet .bar > span { width: 50%; background: var(--violet); }
-
     .c-blue .icon-box { background: var(--blue-soft); color: var(--blue); }
     .c-blue .bar > span { width: 65%; background: var(--blue); }
 
-    /* Unter-Ansichten */
     .panel {
       background: var(--card);
       border: 1px solid var(--line);
@@ -210,13 +191,7 @@
       margin-bottom: 12px;
     }
 
-    .view-head {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
+    .view-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
     .back-btn {
       border: 1px solid var(--line);
       background: #fff;
@@ -227,12 +202,7 @@
       font-weight: 600;
       cursor: pointer;
     }
-
-    .view-title {
-      margin: 0;
-      font-size: 1.12rem;
-      font-weight: 800;
-    }
+    .view-title { margin: 0; font-size: 1.12rem; font-weight: 800; }
 
     .note-box {
       background: var(--bg);
@@ -249,10 +219,10 @@
       font-size: 0.8rem;
       font-weight: 700;
       color: var(--muted);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
-    select, input[type="text"], textarea {
+    select {
       width: 100%;
       border: 1px solid var(--line);
       border-radius: 12px;
@@ -262,12 +232,23 @@
       color: var(--ink);
     }
 
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+    .settings-lang-btn {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 14px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink);
     }
+    .settings-lang-left { display: flex; align-items: center; gap: 10px; }
 
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .field { margin-bottom: 12px; }
 
     .toggle-row {
@@ -282,25 +263,18 @@
     .btn-primary {
       width: 100%;
       border: 0;
-      border-radius: 13px;
-      padding: 12px 14px;
+      border-radius: 14px;
+      padding: 13px 16px;
       background: var(--primary);
       color: #fff;
-      font-size: 0.95rem;
+      font-size: 0.98rem;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .status {
-      font-size: 0.82rem;
-      color: var(--green);
-      min-height: 18px;
-      margin-top: 8px;
-    }
-
+    .status { font-size: 0.82rem; color: var(--green); min-height: 18px; margin-top: 8px; }
     .hidden { display: none; }
 
-    /* Schwebender Schnell-Button unten rechts */
     .fab {
       position: fixed;
       right: 16px;
@@ -319,12 +293,9 @@
       place-items: center;
     }
 
-    /* Feste Navigation unten: Startseite & Einstellungen */
     nav {
       position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      left: 0; right: 0; bottom: 0;
       z-index: 20;
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
@@ -334,7 +305,6 @@
       gap: 8px;
       padding: 8px 14px calc(8px + env(safe-area-inset-bottom));
     }
-
     nav button {
       border: 0;
       border-radius: 14px;
@@ -349,10 +319,147 @@
       justify-content: center;
       gap: 6px;
     }
+    nav button.active { background: var(--primary-soft); color: var(--primary); }
 
-    nav button.active {
+    /* Sprachauswahl-Modal (Liste + Kacheln + Suche) */
+    .picker-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+    }
+    .picker-head {
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .picker-head strong { font-size: 1rem; }
+    .close-circle {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 0; background: var(--primary-soft); color: var(--primary);
+      font-size: 1.05rem; font-weight: 800; cursor: pointer;
+    }
+    .picker-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 16px 104px;
+      max-width: 680px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .picker-title { margin: 0 0 4px; font-size: 1.5rem; font-weight: 800; }
+    .picker-sub { margin: 0 0 12px; font-size: 0.9rem; color: var(--muted); }
+    .picker-toolbar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .search-input {
+      flex: 1;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 11px 13px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--ink);
+    }
+    .mode-switch {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 14px;
+      padding: 3px;
+    }
+    .mode-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 11px;
+      padding: 7px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mode-btn.active { background: var(--primary-soft); color: var(--primary); }
+
+    /* Listen-Ansicht */
+    .lang-list { display: flex; flex-direction: column; gap: 10px; }
+    .lang-row {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: left;
+    }
+    .lang-row.selected {
       background: var(--primary-soft);
-      color: var(--primary);
+      border-color: #b7cffc;
+    }
+    .lang-left { display: flex; align-items: center; gap: 12px; }
+    .lang-row .flag-circle { width: 38px; height: 38px; }
+    .lang-name { font-size: 1rem; font-weight: 700; color: var(--ink); }
+    .lang-native { font-size: 0.78rem; color: var(--muted); }
+    .radio-dot {
+      width: 22px; height: 22px; border-radius: 50%;
+      border: 2px solid #cbd5e1;
+      display: grid; place-items: center;
+      font-size: 0.75rem; color: #fff;
+    }
+    .lang-row.selected .radio-dot {
+      border-color: var(--primary);
+      background: var(--primary);
+    }
+
+    /* Kachel-Ansicht (4 Spalten) */
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .lang-tile {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 16px;
+      padding: 12px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+    }
+    .lang-tile.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+    .lang-tile .flag-circle { width: 42px; height: 42px; }
+    .lang-tile span {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-align: center;
+      color: var(--ink);
+    }
+
+    .picker-footer {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--line);
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    }
+    .picker-footer-inner {
+      max-width: 680px;
+      margin: 0 auto;
     }
   </style>
 </head>
@@ -361,7 +468,11 @@
     <div class="brand">AI <span>Sprachprofi</span></div>
     <div class="header-actions">
       <span class="level-pill" id="levelPill">B1</span>
-      <select class="lang-switch" id="quickLang" aria-label="Zielsprache"></select>
+      <button class="lang-chip-btn" id="headerLangBtn" type="button" title="Sprache wählen">
+        <span class="flag-circle" id="headerFlag"></span>
+        <span id="headerLangCode">ZH</span>
+        <span>▾</span>
+      </button>
     </div>
   </header>
 
@@ -370,7 +481,7 @@
     <section id="view-home">
       <div class="hero">
         <h1>Starte deine Übung!</h1>
-        <p id="heroSub">Wähle einen Bereich – schlicht, klar und in deinem Tempo.</p>
+        <p>Wähle einen Bereich – schlicht, klar und in deinem Tempo.</p>
       </div>
 
       <div class="hub-grid">
@@ -412,59 +523,44 @@
       </div>
     </section>
 
-    <!-- GRAMMATIK -->
+    <!-- PLATZHALTER-MODULE -->
     <section id="view-grammar" class="hidden">
       <div class="view-head">
         <button class="back-btn" type="button" data-open="view-home">← Zurück</button>
         <h2 class="view-title">Grammatik</h2>
       </div>
       <div class="panel">
-        <div class="note-box">
-          <strong>Bereit für den nächsten Ausbau (v004):</strong><br />
-          Hier kommen Themenauswahl (Zeiten, Fälle, Satzbau, Pinyin bei Chinesisch), Satz-Check und kurze Regeln rein.
-        </div>
+        <div class="note-box">Bereit für v005: Themenauswahl, Satz-Check und kurze Regeln.</div>
       </div>
     </section>
 
-    <!-- SÄTZE SCHREIBEN -->
     <section id="view-write" class="hidden">
       <div class="view-head">
         <button class="back-btn" type="button" data-open="view-home">← Zurück</button>
         <h2 class="view-title">Sätze schreiben</h2>
       </div>
       <div class="panel">
-        <div class="note-box">
-          <strong>Bereit für den nächsten Ausbau:</strong><br />
-          Hier folgen Freitext, Alltags-Aufgaben, Diktat per Mikrofon und 3-stufige Korrektur.
-        </div>
+        <div class="note-box">Bereit für v005: Freitext, Alltags-Aufgaben, Diktat und 3-stufige Korrektur.</div>
       </div>
     </section>
 
-    <!-- KI-HILFE -->
     <section id="view-ai" class="hidden">
       <div class="view-head">
         <button class="back-btn" type="button" data-open="view-home">← Zurück</button>
         <h2 class="view-title">KI-Hilfe</h2>
       </div>
       <div class="panel">
-        <div class="note-box">
-          <strong>Bereit für den nächsten Ausbau:</strong><br />
-          Hier entsteht der Prompt-Helfer (kostenlos zum Kopieren für ChatGPT/Claude) und optional eine direkte API-Anbindung.
-        </div>
+        <div class="note-box">Bereit für v005: Prompt-Helfer zum Kopieren &amp; optionaler API-Key.</div>
       </div>
     </section>
 
-    <!-- ÜBERSETZER -->
     <section id="view-translate" class="hidden">
       <div class="view-head">
         <button class="back-btn" type="button" data-open="view-home">← Zurück</button>
         <h2 class="view-title">Übersetzer</h2>
       </div>
       <div class="panel">
-        <div class="note-box">
-          <strong>Bereit für den nächsten Ausbau:</strong><br />
-          Hier bauen wir <em>Von / Nach</em> mit ⇄-Tauschbutton, Vorlesen und Pinyin-Anzeige für Chinesisch ein.
-        </div>
+        <div class="note-box">Bereit für v005: Von/Nach mit ⇄-Tausch, Vorlesen und Pinyin.</div>
       </div>
     </section>
 
@@ -477,13 +573,25 @@
 
       <div class="panel">
         <div class="field">
-          <label for="uiLang">App- / Erklärsprache</label>
-          <select id="uiLang"></select>
+          <label>Zielsprache (Lernen / Übersetzen)</label>
+          <button class="settings-lang-btn" id="openTargetPicker" type="button">
+            <span class="settings-lang-left">
+              <span class="flag-circle" id="targetFlag"></span>
+              <span id="targetLabel">Chinesisch</span>
+            </span>
+            <span>Ändern ▸</span>
+          </button>
         </div>
 
         <div class="field">
-          <label for="targetLang">Zielsprache</label>
-          <select id="targetLang"></select>
+          <label>App- / Erklärsprache</label>
+          <button class="settings-lang-btn" id="openUiPicker" type="button">
+            <span class="settings-lang-left">
+              <span class="flag-circle" id="uiFlag"></span>
+              <span id="uiLabel">Deutsch</span>
+            </span>
+            <span>Ändern ▸</span>
+          </button>
         </div>
 
         <div class="row-2 field">
@@ -526,30 +634,82 @@
     <button id="navSettings" type="button">⚙️ Einstellungen</button>
   </nav>
 
+  <!-- SPRACHAUSWAHL-MODAL -->
+  <div class="picker-backdrop hidden" id="pickerModal" role="dialog" aria-modal="true">
+    <div class="picker-head">
+      <strong id="pickerHeaderTitle">Sprache auswählen</strong>
+      <button class="close-circle" id="closePicker" type="button" aria-label="Schließen">✕</button>
+    </div>
+    <div class="picker-body">
+      <h2 class="picker-title" id="pickerTitle">Welche Sprache möchtest du lernen?</h2>
+      <p class="picker-sub">Wähle eine Sprache und tippe unten auf Wählen.</p>
+
+      <div class="picker-toolbar">
+        <input class="search-input" id="langSearch" type="search" placeholder="Sprache suchen..." />
+        <div class="mode-switch">
+          <button class="mode-btn active" id="modeList" type="button">Liste</button>
+          <button class="mode-btn" id="modeGrid" type="button">Kacheln</button>
+        </div>
+      </div>
+
+      <div class="lang-list" id="langList"></div>
+      <div class="lang-grid hidden" id="langGrid"></div>
+    </div>
+    <div class="picker-footer">
+      <div class="picker-footer-inner">
+        <button class="btn-primary" id="confirmPicker" type="button">Wählen</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    const STORAGE_KEY = "ai_sprachprofi_v003_settings";
+    const STORAGE_KEY = "ai_sprachprofi_v004_settings";
+
+    // Saubere SVG-Flaggen (funktionieren überall ohne Emoji-Probleme)
+    const FLAGS = {
+      de: `<svg viewBox="0 0 24 24"><rect y="0" width="24" height="8" fill="#111827"/><rect y="8" width="24" height="8" fill="#dc2626"/><rect y="16" width="24" height="8" fill="#facc15"/></svg>`,
+      en: `<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#1e3a8a"/><path d="M0 0 L24 24 M24 0 L0 24" stroke="#fff" stroke-width="4"/><path d="M0 0 L24 24 M24 0 L0 24" stroke="#dc2626" stroke-width="2"/><path d="M12 0 V24 M0 12 H24" stroke="#fff" stroke-width="6"/><path d="M12 0 V24 M0 12 H24" stroke="#dc2626" stroke-width="3.5"/></svg>`,
+      sq: `<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#dc2626"/><path d="M12 6 L16 14 L12 18 L8 14 Z" fill="#111827"/></svg>`,
+      it: `<svg viewBox="0 0 24 24"><rect x="0" width="8" height="24" fill="#16a34a"/><rect x="8" width="8" height="24" fill="#fff"/><rect x="16" width="8" height="24" fill="#dc2626"/></svg>`,
+      fr: `<svg viewBox="0 0 24 24"><rect x="0" width="8" height="24" fill="#1d4ed8"/><rect x="8" width="8" height="24" fill="#fff"/><rect x="16" width="8" height="24" fill="#dc2626"/></svg>`,
+      es: `<svg viewBox="0 0 24 24"><rect y="0" width="24" height="6" fill="#dc2626"/><rect y="6" width="24" height="12" fill="#facc15"/><rect y="18" width="24" height="6" fill="#dc2626"/></svg>`,
+      pt: `<svg viewBox="0 0 24 24"><rect x="0" width="9" height="24" fill="#15803d"/><rect x="9" width="15" height="24" fill="#dc2626"/><circle cx="9" cy="12" r="4" fill="#facc15"/></svg>`,
+      tr: `<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#dc2626"/><circle cx="10.5" cy="12" r="5" fill="#fff"/><circle cx="12" cy="12" r="3.9" fill="#dc2626"/></svg>`,
+      hr: `<svg viewBox="0 0 24 24"><rect y="0" width="24" height="8" fill="#dc2626"/><rect y="8" width="24" height="8" fill="#fff"/><rect y="16" width="24" height="8" fill="#2563eb"/></svg>`,
+      pl: `<svg viewBox="0 0 24 24"><rect y="0" width="24" height="12" fill="#fff"/><rect y="12" width="24" height="12" fill="#dc2626"/></svg>`,
+      ro: `<svg viewBox="0 0 24 24"><rect x="0" width="8" height="24" fill="#1d4ed8"/><rect x="8" width="8" height="24" fill="#facc15"/><rect x="16" width="8" height="24" fill="#dc2626"/></svg>`,
+      ar: `<svg viewBox="0 0 24 24"><rect y="0" width="24" height="8" fill="#111827"/><rect y="8" width="24" height="8" fill="#fff"/><rect y="16" width="24" height="8" fill="#15803d"/><rect width="7" height="24" fill="#dc2626"/></svg>`,
+      ru: `<svg viewBox="0 0 24 24"><rect y="0" width="24" height="8" fill="#fff"/><rect y="8" width="24" height="8" fill="#2563eb"/><rect y="16" width="24" height="8" fill="#dc2626"/></svg>`,
+      zh: `<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#dc2626"/><circle cx="6.5" cy="7.5" r="2.6" fill="#facc15"/><circle cx="11.5" cy="4.8" r="1" fill="#facc15"/><circle cx="13.2" cy="7.6" r="1" fill="#facc15"/><circle cx="11.5" cy="10.4" r="1" fill="#facc15"/></svg>`,
+      ja: `<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#fff"/><circle cx="12" cy="12" r="5.5" fill="#dc2626"/></svg>`,
+      ko: `<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#fff"/><circle cx="12" cy="12" r="5.5" fill="#dc2626"/><path d="M6.5 12 A5.5 5.5 0 0 0 17.5 12 Z" fill="#2563eb"/></svg>`,
+      nl: `<svg viewBox="0 0 24 24"><rect y="0" width="24" height="8" fill="#dc2626"/><rect y="8" width="24" height="8" fill="#fff"/><rect y="16" width="24" height="8" fill="#1d4ed8"/></svg>`,
+      el: `<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#2563eb"/><rect y="5" width="24" height="3" fill="#fff"/><rect y="13" width="24" height="3" fill="#fff"/><rect width="10" height="10" fill="#2563eb"/><path d="M5 0 V10 M0 5 H10" stroke="#fff" stroke-width="2.5"/></svg>`,
+      hu: `<svg viewBox="0 0 24 24"><rect y="0" width="24" height="8" fill="#dc2626"/><rect y="8" width="24" height="8" fill="#fff"/><rect y="16" width="24" height="8" fill="#15803d"/></svg>`,
+      cs: `<svg viewBox="0 0 24 24"><rect y="0" width="24" height="12" fill="#fff"/><rect y="12" width="24" height="12" fill="#dc2626"/><polygon points="0,0 12,12 0,24" fill="#1d4ed8"/></svg>`
+    };
 
     const LANGUAGES = [
-      { code: "de", short: "DE", name: "Deutsch" },
-      { code: "en", short: "EN", name: "Englisch (English)" },
-      { code: "sq", short: "SQ", name: "Albanisch (Shqip)" },
-      { code: "it", short: "IT", name: "Italienisch (Italiano)" },
-      { code: "fr", short: "FR", name: "Französisch (Français)" },
-      { code: "es", short: "ES", name: "Spanisch (Español)" },
-      { code: "pt", short: "PT", name: "Portugiesisch (Português)" },
-      { code: "tr", short: "TR", name: "Türkisch (Türkçe)" },
-      { code: "hr", short: "HR", name: "Kroatisch/Bosnisch/Serbisch" },
-      { code: "pl", short: "PL", name: "Polnisch (Polski)" },
-      { code: "ro", short: "RO", name: "Rumänisch (Română)" },
-      { code: "ar", short: "AR", name: "Arabisch (العربية)" },
-      { code: "ru", short: "RU", name: "Russisch (Русский)" },
-      { code: "zh", short: "ZH", name: "Chinesisch (中文 / Pinyin)" },
-      { code: "ja", short: "JA", name: "Japanisch (日本語)" },
-      { code: "ko", short: "KO", name: "Koreanisch (한국어)" },
-      { code: "nl", short: "NL", name: "Niederländisch (Nederlands)" },
-      { code: "el", short: "EL", name: "Griechisch (Ελληνικά)" },
-      { code: "hu", short: "HU", name: "Ungarisch (Magyar)" },
-      { code: "cs", short: "CS", name: "Tschechisch (Čeština)" }
+      { code: "en", short: "EN", name: "Englisch", native: "English" },
+      { code: "de", short: "DE", name: "Deutsch", native: "Deutsch" },
+      { code: "fr", short: "FR", name: "Französisch", native: "Français" },
+      { code: "it", short: "IT", name: "Italienisch", native: "Italiano" },
+      { code: "es", short: "ES", name: "Spanisch", native: "Español" },
+      { code: "sq", short: "SQ", name: "Albanisch", native: "Shqip" },
+      { code: "zh", short: "ZH", name: "Chinesisch", native: "中文 / Pinyin" },
+      { code: "ja", short: "JA", name: "Japanisch", native: "日本語" },
+      { code: "ko", short: "KO", name: "Koreanisch", native: "한국어" },
+      { code: "pt", short: "PT", name: "Portugiesisch", native: "Português" },
+      { code: "tr", short: "TR", name: "Türkisch", native: "Türkçe" },
+      { code: "hr", short: "HR", name: "Kroatisch/Bosnisch/Serbisch", native: "Balkan" },
+      { code: "pl", short: "PL", name: "Polnisch", native: "Polski" },
+      { code: "ro", short: "RO", name: "Rumänisch", native: "Română" },
+      { code: "ar", short: "AR", name: "Arabisch", native: "العربية" },
+      { code: "ru", short: "RU", name: "Russisch", native: "Русский" },
+      { code: "nl", short: "NL", name: "Niederländisch", native: "Nederlands" },
+      { code: "el", short: "EL", name: "Griechisch", native: "Ελληνικά" },
+      { code: "hu", short: "HU", name: "Ungarisch", native: "Magyar" },
+      { code: "cs", short: "CS", name: "Tschechisch", native: "Čeština" }
     ];
 
     const defaults = {
@@ -557,18 +717,18 @@
       targetLang: "zh",
       level: "B1",
       tone: "Locker",
-      showPinyin: true
+      showPinyin: true,
+      pickerMode: "list"
     };
 
     const $ = (id) => document.getElementById(id);
     let settings = loadSettings();
+    let pickerTargetKey = "targetLang";
+    let tempSelectedCode = settings.targetLang;
 
     function loadSettings() {
-      try {
-        return { ...defaults, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") };
-      } catch {
-        return { ...defaults };
-      }
+      try { return { ...defaults, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") }; }
+      catch { return { ...defaults }; }
     }
 
     function saveSettings() {
@@ -576,20 +736,26 @@
       syncUI();
     }
 
-    function fillSelect(el, compact = false) {
-      el.innerHTML = LANGUAGES
-        .map((l) => `<option value="${l.code}">${compact ? l.short + " · " + l.name.split(" ")[0] : l.name}</option>`)
-        .join("");
+    function getLang(code) {
+      return LANGUAGES.find((l) => l.code === code) || LANGUAGES[0];
     }
 
     function syncUI() {
-      $("uiLang").value = settings.uiLang;
-      $("targetLang").value = settings.targetLang;
-      $("quickLang").value = settings.targetLang;
+      const target = getLang(settings.targetLang);
+      const ui = getLang(settings.uiLang);
+
+      $("levelPill").textContent = settings.level;
+      $("headerFlag").innerHTML = FLAGS[target.code] || "";
+      $("headerLangCode").textContent = target.short;
+
+      $("targetFlag").innerHTML = FLAGS[target.code] || "";
+      $("targetLabel").textContent = target.name;
+      $("uiFlag").innerHTML = FLAGS[ui.code] || "";
+      $("uiLabel").textContent = ui.name;
+
       $("level").value = settings.level;
       $("tone").value = settings.tone;
       $("showPinyin").checked = settings.showPinyin;
-      $("levelPill").textContent = settings.level;
     }
 
     function showView(viewId) {
@@ -603,28 +769,94 @@
       window.scrollTo({ top: 0, behavior: "instant" });
     }
 
-    fillSelect($("uiLang"));
-    fillSelect($("targetLang"));
-    fillSelect($("quickLang"), true);
-    syncUI();
+    function openPicker(targetKey) {
+      pickerTargetKey = targetKey;
+      tempSelectedCode = settings[targetKey];
+      $("langSearch").value = "";
+      $("pickerTitle").textContent = targetKey === "targetLang"
+        ? "Welche Sprache möchtest du lernen?"
+        : "App- / Erklärsprache wählen";
+      setPickerMode(settings.pickerMode || "list");
+      renderPicker();
+      $("pickerModal").classList.remove("hidden");
+    }
 
+    function setPickerMode(mode) {
+      settings.pickerMode = mode;
+      $("modeList").classList.toggle("active", mode === "list");
+      $("modeGrid").classList.toggle("active", mode === "grid");
+      $("langList").classList.toggle("hidden", mode !== "list");
+      $("langGrid").classList.toggle("hidden", mode !== "grid");
+    }
+
+    function renderPicker() {
+      const q = $("langSearch").value.trim().toLowerCase();
+      const filtered = LANGUAGES.filter((l) =>
+        l.name.toLowerCase().includes(q) ||
+        l.native.toLowerCase().includes(q) ||
+        l.code.toLowerCase().includes(q)
+      );
+
+      $("langList").innerHTML = filtered.map((l) => {
+        const sel = l.code === tempSelectedCode ? "selected" : "";
+        return `
+          <button class="lang-row ${sel}" type="button" data-code="${l.code}">
+            <span class="lang-left">
+              <span class="flag-circle">${FLAGS[l.code] || ""}</span>
+              <span>
+                <span class="lang-name">${l.name}</span><br />
+                <span class="lang-native">${l.native}</span>
+              </span>
+            </span>
+            <span class="radio-dot">${sel ? "✓" : ""}</span>
+          </button>
+        `;
+      }).join("");
+
+      $("langGrid").innerHTML = filtered.map((l) => {
+        const sel = l.code === tempSelectedCode ? "selected" : "";
+        return `
+          <button class="lang-tile ${sel}" type="button" data-code="${l.code}">
+            <span class="flag-circle">${FLAGS[l.code] || ""}</span>
+            <span>${l.name.split("/")[0]}</span>
+          </button>
+        `;
+      }).join("");
+
+      document.querySelectorAll("#langList .lang-row, #langGrid .lang-tile").forEach((el) => {
+        el.addEventListener("click", () => {
+          tempSelectedCode = el.dataset.code;
+          renderPicker();
+        });
+      });
+    }
+
+    // Events
     document.querySelectorAll("[data-open]").forEach((btn) => {
       btn.addEventListener("click", () => showView(btn.dataset.open));
     });
-
     $("navHome").addEventListener("click", () => showView("view-home"));
     $("navSettings").addEventListener("click", () => showView("view-settings"));
     $("fabQuick").addEventListener("click", () => showView("view-translate"));
 
-    $("quickLang").addEventListener("change", (e) => {
-      settings.targetLang = e.target.value;
+    $("headerLangBtn").addEventListener("click", () => openPicker("targetLang"));
+    $("openTargetPicker").addEventListener("click", () => openPicker("targetLang"));
+    $("openUiPicker").addEventListener("click", () => openPicker("uiLang"));
+    $("closePicker").addEventListener("click", () => $("pickerModal").classList.add("hidden"));
+
+    $("langSearch").addEventListener("input", renderPicker);
+    $("modeList").addEventListener("click", () => { setPickerMode("list"); renderPicker(); });
+    $("modeGrid").addEventListener("click", () => { setPickerMode("grid"); renderPicker(); });
+
+    $("confirmPicker").addEventListener("click", () => {
+      settings[pickerTargetKey] = tempSelectedCode;
       saveSettings();
+      $("pickerModal").classList.add("hidden");
     });
 
     $("btnSave").addEventListener("click", () => {
       settings = {
-        uiLang: $("uiLang").value,
-        targetLang: $("targetLang").value,
+        ...settings,
         level: $("level").value,
         tone: $("tone").value,
         showPinyin: $("showPinyin").checked
@@ -633,6 +865,8 @@
       $("saveStatus").textContent = "Gespeichert.";
       setTimeout(() => { $("saveStatus").textContent = ""; }, 2000);
     });
+
+    syncUI();
   </script>
 </body>
 </html>
