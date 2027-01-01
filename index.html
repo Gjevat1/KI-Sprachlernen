@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Sprachprofi v011</title>
+  <title>AI Sprachprofi v012</title>
   <style>
     :root {
       --bg: #f6f8fc;
@@ -660,7 +660,9 @@
           </button>
         </div>
 
-        <div class="field">
+        <div style="margin-bottom:14px"><label>Menüsprache / Gjuha e menysë</label>
+          <select id="uiLang" style="width:100%;padding:12px;font:inherit"><option value="de">Deutsch</option><option value="gheg">Shqip – Gegisht</option><option value="std">Shqip – Standard</option></select></div>
+        <div hidden class="field">
           <label>App- / Erklärsprache</label>
           <button class="settings-lang-btn" id="openUiPicker" type="button">
             <span class="settings-lang-left">
@@ -995,10 +997,11 @@
       setTimeout(() => { $("saveStatus").textContent = ""; }, 2000);
     });
 
-    const APP_VERSION = "V011";
+    const APP_VERSION = "V012";
     document.querySelectorAll(".app-version").forEach((el) => { el.textContent = "Version " + APP_VERSION; });
     syncUI();
     if (location.hash === "#grammar") showView("view-grammar");
   </script>
+  <script src="i18n.js"></script>
 </body>
 </html>
