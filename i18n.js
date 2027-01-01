@@ -1,5 +1,8 @@
 // Menütexte: Deutsch | Gegisch | Standard (bei nur zwei Einträgen gilt Albanisch für beide)
-const T = `Starte deine Übung!|Fillo ushtrimin!
+const T = `Welche Sprache möchtest du lernen?|Cilën gjuhë don me mësu?|Cilën gjuhë dëshiron të mësosh?
+Tippe auf eine Sprache.|Prek një gjuhë.
+Sprache auswählen|Zgjedh gjuhën|Zgjidh gjuhën
+Starte deine Übung!|Fillo ushtrimin!
 Wähle einen Bereich – schlicht, klar und in deinem Tempo.|Zgjedh ni fushë, me ritmin tand.|Zgjidh një fushë, me ritmin tënd.
 Grammatik|Gramatika
 Regeln einfach verstehen & Sätze prüfen|Kupto rregullat dhe kontrollo fjalitë

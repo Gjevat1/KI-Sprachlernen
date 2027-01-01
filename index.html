@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Sprachprofi v012</title>
+  <title>AI Sprachprofi v013</title>
   <style>
     :root {
       --bg: #f6f8fc;
@@ -487,6 +487,9 @@
     .item { display: block; width: 100%; margin-bottom: 10px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: #fff; color: var(--ink); font-size: 1.05rem; text-align: left; }
     main { padding-bottom: 150px; }
   </style>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1d4ed8">
+  <link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
   <header>
@@ -660,7 +663,7 @@
           </button>
         </div>
 
-        <div style="margin-bottom:14px"><label>Menüsprache / Gjuha e menysë</label>
+        <div style="margin-bottom:14px"><label>Muttersprache / Gjuha amtare</label>
           <select id="uiLang" style="width:100%;padding:12px;font:inherit"><option value="de">Deutsch</option><option value="gheg">Shqip – Gegisht</option><option value="std">Shqip – Standard</option></select></div>
         <div hidden class="field">
           <label>App- / Erklärsprache</label>
@@ -997,11 +1000,12 @@
       setTimeout(() => { $("saveStatus").textContent = ""; }, 2000);
     });
 
-    const APP_VERSION = "V012";
+    const APP_VERSION = "V013";
     document.querySelectorAll(".app-version").forEach((el) => { el.textContent = "Version " + APP_VERSION; });
     syncUI();
     if (location.hash === "#grammar") showView("view-grammar");
   </script>
   <script src="i18n.js"></script>
+  <script src="start.js"></script>
 </body>
 </html>
