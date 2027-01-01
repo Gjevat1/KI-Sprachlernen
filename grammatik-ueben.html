@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="grammatik.css">
+<a class="box" href="index.html#grammar">← Zurück</a>
+<small>Version V011</small>
+<title>Grammatik üben</title>
+<h2>Grammatik üben</h2>
+<p class="box" id="de"></p>
+<p class="box"><span id="a"></span> <input id="in" size="10" autocomplete="off" autocapitalize="off" placeholder="....." style="font:inherit"> <span id="b"></span></p>
+<p><small id="help"></small></p>
+<button class="box" id="check">Prüfen</button>
+<p id="res"></p>
+<button class="box next" id="next">Weiter ▸</button>
+<script src="verben.js"></script>
+<script>
+const Q = [
+["Ich gehe nach Hause.","Unë","në shtëpi.","gehen",0],
+["Du kommst heute.","Ti","sot.","kommen",1],
+["Er arbeitet in Bern.","Ai","në Bernë.","arbeiten",2],
+["Wir trinken Wasser.","Ne","ujë.","trinken",3],
+["Ihr lernt Deutsch.","Ju","gjermanisht.","lernen",4],
+["Sie kaufen Brot.","Ata","bukë.","kaufen",5],
+["Ich habe Zeit.","Unë","kohë.","haben",0],
+["Du bist müde.","Ti","i lodhur.","sein",1],
+["Sie wohnt hier.","Ajo","këtu.","wohnen / leben",2],
+["Wir sprechen Albanisch.","Ne","shqip.","sprechen / reden",3]
+];
+const $ = id => document.getElementById(id);
+// ë darf als e getippt werden, "shkojm" gilt wie "shkojmë"
+const norm = t => t.trim().toLowerCase().replace(/ë/g, "e").replace(/me$/, "m");
+let n = 0, right;
+function load() {
+  const [de, a, b, verb, p] = Q[n], forms = VERBS.find(v => v[0] === verb)[4].split(" ");
+  right = forms[p];
+  $("de").textContent = (n + 1) + "/" + Q.length + "  " + de;
+  $("a").textContent = a; $("b").textContent = b;
+  $("help").textContent = "Formen: " + [...new Set(forms)].sort().join(", ");
+  $("in").value = ""; $("res").textContent = "";
+}
+function check() { $("res").textContent = norm($("in").value) === norm(right) ? "✅ Richtig: " + right : "❌ Versuch es noch einmal."; }
+$("check").onclick = check;
+$("in").onkeydown = e => { if (e.key === "Enter") check(); };
+$("next").onclick = () => { n = (n + 1) % Q.length; load(); };
+load();
+</script>

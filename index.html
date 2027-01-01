@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Sprachprofi v010</title>
+  <title>AI Sprachprofi v011</title>
   <style>
     :root {
       --bg: #f6f8fc;
@@ -572,6 +572,10 @@
         <button class="back-btn" type="button" data-open="view-home">← Zurück</button>
         <h2 class="view-title">Grammatik</h2>
       </div>
+      <div class="panel">
+      <a class="item" style="text-decoration:none" href="grammatik-verben.html">📋 Verben Deutsch – Albanisch</a>
+      <a class="item" style="text-decoration:none" href="grammatik-ueben.html">✏️ Grammatik üben (Albanisch)</a>
+      </div>
       <div class="panel" id="grammarBox"></div>
     </section>
 
@@ -875,6 +879,7 @@
         add(box, a + mark, () => { picked = a; renderModule("grammar"); });
       });
       add(box, "Weiter ▸", () => { ex++; order = picked = null; renderModule("grammar"); });
+      $(box).lastChild.style.background = "#dbeafe";
     }
 
     function renderModule(v) {
@@ -990,9 +995,10 @@
       setTimeout(() => { $("saveStatus").textContent = ""; }, 2000);
     });
 
-    const APP_VERSION = "V010";
+    const APP_VERSION = "V011";
     document.querySelectorAll(".app-version").forEach((el) => { el.textContent = "Version " + APP_VERSION; });
     syncUI();
+    if (location.hash === "#grammar") showView("view-grammar");
   </script>
 </body>
 </html>

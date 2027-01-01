@@ -1,0 +1,4 @@
+body{margin:0 auto;max-width:600px;padding:16px 16px 40px;font-family:system-ui,sans-serif;background:#f6f7fb;color:#1e293b}
+.box{display:block;width:100%;box-sizing:border-box;margin:0 0 10px;padding:14px;border:1px solid #e2e8f0;border-radius:14px;background:#fff;color:inherit;font:inherit;text-align:left;text-decoration:none}
+.next{background:#dbeafe;border-color:#93c5fd;text-align:center;font-weight:700}
+small{color:#64748b} td{padding:8px 6px;border-bottom:1px solid #e2e8f0} table{width:100%;border-collapse:collapse}

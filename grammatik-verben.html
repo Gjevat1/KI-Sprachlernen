@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="grammatik.css">
+<a class="box" href="index.html#grammar">← Zurück</a>
+<small>Version V011</small>
+<title>Verben</title>
+<h2>Verben: Deutsch – Albanisch</h2>
+<div id="out"></div>
+<script src="verben.js"></script>
+<script>
+const out = document.getElementById("out");
+const DE = ["Ich","Du","Er/Sie","Wir","Ihr","Sie"], SQ = ["Unë","Ti","Ai/Ajo","Ne","Ju","Ata"];
+function el(tag, cls, html, click) {
+  const e = document.createElement(tag); e.className = cls; e.innerHTML = html;
+  if (click) e.onclick = click; out.appendChild(e); return e;
+}
+function list() {
+  out.innerHTML = "";
+  VERBS.forEach(v => el("button", "box", `<b>${v[0]}</b> – ${v[1]} / ${v[4].split(" ")[0]}<br><small>${v[2]}</small>`, () => show(v)));
+}
+function show(v) {
+  out.innerHTML = ""; scrollTo(0, 0);
+  el("button", "box next", "◂ Alle Verben", list);
+  el("h3", "", `${v[0]} = ${v[4].split(" ")[0]} / ${v[1]}`);
+  const d = v[3].split(" "), s = v[4].split(" ");
+  el("table", "box", DE.map((p, i) => `<tr><td>${p} ${d[i]}</td><td><b>${SQ[i]} ${s[i]}</b></td></tr>`).join(""));
+  if (v[0] === "müssen") el("p", "", "Beispiel: Unë duhet të shkoj = Ich muss gehen.");
+}
+list();
+</script>
